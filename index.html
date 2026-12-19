@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Partecipazione di Nozze - Stefano & Paola</title>
+<meta property="og:image" content="https://i.ibb.co/Y78nJvXn/Screenshot-2026-12-19-201437.png">
+<meta property="og:title" content="Partecipazione di Nozze - Stefano & Paola">
+<meta property="og:description" content="Lunedì 11 Ottobre 2027 · Massafra - Gravina in Puglia. Tocca il sigillo per aprire l'invito.">
+<meta property="og:type" content="website">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Great+Vibes&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sage-deep: #374a34;
+    --sage-rich: #465c42;
+    --panna-warm: #f8f1df;
+    --panna-soft: #fcf8ee;
+    --gold-bright: #f5dc96;
+    --gold-main: #c8a252;
+    --gold-dark: #94702b;
+    --terracotta: #c87b46;
+    --text-dark: #2c3829;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html, body {
+    height: 100%;
+    width: 100%;
+    background-color: #243022;
+    font-family: 'Montserrat', sans-serif;
+    color: var(--text-dark);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+  }
+
+  /* Contenitore verticale stretto formato smartphone */
+  .phone-frame {
+    width: 100%;
+    max-width: 375px;
+    height: 100dvh;
+    max-height: 760px;
+    background: repeating-linear-gradient(
+      90deg,
+      var(--sage-rich),
+      var(--sage-rich) 2px,
+      var(--sage-deep) 2px,
+      var(--sage-deep) 4px
+    );
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+    position: relative;
+    overflow: hidden;
+    border-left: 1.5px solid var(--gold-main);
+    border-right: 1.5px solid var(--gold-main);
+  }
+
+  @media (max-width: 450px) {
+    .phone-frame {
+      max-width: 100%;
+      max-height: 100dvh;
+      border: none;
+    }
+  }
+
+  /* Barra avanzamento dorata superiore */
+  .progress-bar-wrap {
+    position: absolute;
+    top: 10px;
+    left: 14px;
+    right: 14px;
+    display: flex;
+    gap: 5px;
+    z-index: 60;
+    pointer-events: none;
+  }
+
+  .p-seg {
+    flex: 1;
+    height: 3px;
+    background: rgba(245, 220, 150, 0.25);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+
+  .p-seg span {
+    display: block;
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--gold-main), var(--gold-bright));
+    transition: width 0.3s ease;
+  }
+
+  .p-seg.active span,
+  .p-seg.done span {
+    width: 100%;
+  }
+
+  /* COPERTINA (SCHERMATA 1) */
+  #cover {
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      90deg,
+      var(--sage-rich),
+      var(--sage-rich) 2px,
+      var(--sage-deep) 2px,
+      var(--sage-deep) 4px
+    );
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 26px 16px 24px;
+    text-align: center;
+    transition: transform 0.85s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.75s ease;
+  }
+
+  #cover.opened {
+    transform: translateY(-100%);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .top-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .top-label {
+    color: var(--gold-bright);
+    letter-spacing: 3.2px;
+    font-size: 0.68rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+  }
+
+  .top-olive-svg {
+    margin-top: 6px;
+    width: 130px;
+    height: 22px;
+  }
+
+  /* Arco centrale color panna caldo con doppio filetto oro */
+  .arch-card {
+    background: linear-gradient(180deg, var(--panna-soft) 0%, var(--panna-warm) 100%);
+    width: 90%;
+    padding: 50px 16px 36px;
+    border-radius: 145px 145px 12px 12px;
+    border: 2px solid var(--gold-main);
+    box-shadow: 0 12px 28px rgba(0,0,0,0.32), inset 0 0 0 5px rgba(200, 162, 82, 0.22);
+    position: relative;
+  }
+
+  .loc-sub {
+    font-size: 0.58rem;
+    letter-spacing: 2.2px;
+    color: var(--gold-dark);
+    margin-bottom: 10px;
+    font-weight: 600;
+  }
+
+  /* Corona di ulivo dorata e verde senza cerchio bianco */
+  .olive-wreath-box {
+    position: relative;
+    width: 150px;
+    height: 118px;
+    margin: 0 auto 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .wreath-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .initials-hero {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.55rem;
+    font-weight: 600;
+    color: var(--sage-deep);
+    line-height: 1;
+    z-index: 2;
+    letter-spacing: 1px;
+  }
+
+  .initials-hero span {
+    color: var(--gold-main);
+    font-style: italic;
+    font-size: 1.85rem;
+    margin: 0 1px;
+  }
+
+  /* Nomi liberi sull'arco panna (senza cerchio bianco) */
+  .names-hero {
+    font-family: 'Great Vibes', cursive;
+    font-size: 2.05rem;
+    color: var(--sage-deep);
+    line-height: 1.1;
+    margin-top: 2px;
+  }
+
+  .cover-date {
+    font-size: 0.72rem;
+    letter-spacing: 2.4px;
+    color: var(--gold-dark);
+    margin-top: 5px;
+    margin-bottom: 14px;
+    font-weight: 600;
+  }
+
+  .gold-hairline {
+    width: 75px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold-main), transparent);
+    margin: 0 auto 12px;
+  }
+
+  .quote-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 0.94rem;
+    color: #42503e;
+    line-height: 1.4;
+    padding: 0 6px;
+  }
+
+  /* Sigillo dorato metallico in rilievo */
+  .wax-seal {
+    width: 88px;
+    height: 88px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 28% 28%, #fae5a5 0%, #d4af5a 45%, #a37d32 85%, #7d5d20 100%);
+    border: 2.5px solid #fcebb6;
+    box-shadow:
+      0 10px 22px rgba(0,0,0,0.42),
+      inset 0 0 0 5px rgba(125, 93, 32, 0.35),
+      inset 0 0 0 6.5px rgba(252, 235, 182, 0.5),
+      inset 0 3px 6px rgba(255,255,255,0.65);
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    margin-top: -44px;
+    z-index: 15;
+    animation: pulseSeal 2.2s infinite;
+    user-select: none;
+    text-shadow: 0 1px 2px rgba(70, 45, 10, 0.65);
+  }
+
+  .wax-seal strong {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 1px;
+  }
+
+  .wax-seal span {
+    font-size: 0.47rem;
+    font-weight: 600;
+    letter-spacing: 0.9px;
+    line-height: 1.18;
+    text-transform: uppercase;
+  }
+
+  @keyframes pulseSeal {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.06); }
+  }
+
+  /* CONTENITORE PAGINE INTERNE */
+  .slides-container {
+    height: 100%;
+    width: 100%;
+    overflow-y: scroll;
+    scroll-snap-type: y mandatory;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .slides-container::-webkit-scrollbar {
+    display: none;
+  }
+
+  .slide {
+    height: 100%;
+    width: 100%;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+    padding: 28px 15px 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+  }
+
+  .panna-panel {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(180deg, var(--panna-soft) 0%, var(--panna-warm) 100%);
+    border: 2px solid var(--gold-main);
+    border-radius: 16px;
+    box-shadow: 0 10px 26px rgba(0,0,0,0.28), inset 0 0 0 4px rgba(200, 162, 82, 0.2);
+    padding: 20px 15px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+  }
+
+  .seal-small {
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 28% 28%, #fae5a5 0%, #d4af5a 50%, #94702b 100%);
+    border: 2px solid #fcebb6;
+    color: #fff;
+    font-family: 'Great Vibes', cursive;
+    font-size: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 12px;
+    box-shadow: 0 4px 12px rgba(125, 93, 32, 0.3), inset 0 0 0 3px rgba(125, 93, 32, 0.25);
+    text-shadow: 0 1px 2px rgba(70, 45, 10, 0.55);
+  }
+
+  .script-heading {
+    font-family: 'Great Vibes', cursive;
+    font-size: 2.1rem;
+    color: var(--sage-deep);
+    font-weight: 400;
+    line-height: 1.15;
+    margin-bottom: 8px;
+  }
+
+  .body-serif {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.12rem;
+    line-height: 1.4;
+    color: var(--text-dark);
+  }
+
+  .date-box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin: 14px 0;
+  }
+
+  .date-wing {
+    border-top: 1.5px solid var(--gold-main);
+    border-bottom: 1.5px solid var(--gold-main);
+    padding: 5px 10px;
+    font-size: 0.72rem;
+    letter-spacing: 1.8px;
+    color: var(--sage-deep);
+    font-weight: 600;
+  }
+
+  .date-core {
+    color: var(--gold-dark);
+    font-family: 'Cormorant Garamond', serif;
+  }
+
+  .date-core .num {
+    font-size: 2.5rem;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .date-core .mon {
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+
+  /* Schede Luoghi (Schermata 3) */
+  .place-card {
+    width: 100%;
+    background: #fffdf7;
+    border: 1.5px solid var(--gold-main);
+    border-radius: 10px;
+    padding: 15px 12px;
+    margin-bottom: 12px;
+    box-shadow: 0 3px 12px rgba(156, 122, 56, 0.1);
+  }
+
+  .place-time {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 1.8px;
+    color: var(--gold-dark);
+    margin: 3px 0;
+  }
+
+  .place-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.18rem;
+    font-weight: 700;
+    color: var(--sage-deep);
+    text-transform: uppercase;
+  }
+
+  .place-addr {
+    font-size: 0.7rem;
+    color: #556351;
+    margin: 3px 0 10px;
+    line-height: 1.3;
+  }
+
+  .btn-map {
+    display: inline-block;
+    padding: 6px 16px;
+    background: var(--sage-deep);
+    color: var(--gold-bright);
+    border: 1px solid var(--gold-main);
+    border-radius: 20px;
+    text-decoration: none;
+    font-size: 0.64rem;
+    font-weight: 600;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+  }
+
+  /* TIMELINE VERTICALE CON ICONE DORATE (SCHERMATA 4) */
+  .timeline-list {
+    width: 100%;
+    position: relative;
+    margin-top: 6px;
+    text-align: left;
+  }
+
+  .timeline-list::before {
+    content: '';
+    position: absolute;
+    left: 47px;
+    top: 10px;
+    bottom: 10px;
+    width: 1.5px;
+    background: var(--gold-main);
+  }
+
+  .tl-row {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+    background: #fffdf7;
+    border: 1px solid rgba(200, 162, 82, 0.55);
+    border-radius: 8px;
+    padding: 7px 10px;
+    user-select: none;
+  }
+
+  .tl-hour {
+    width: 36px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--gold-dark);
+    text-align: right;
+    padding-right: 6px;
+    flex-shrink: 0;
+  }
+
+  .tl-icon {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--panna-warm);
+    border: 1.2px solid var(--gold-main);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 10px 0 4px;
+    z-index: 2;
+    flex-shrink: 0;
+    color: var(--gold-dark);
+  }
+
+  .tl-info h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.06rem;
+    color: var(--sage-deep);
+    font-weight: 700;
+    line-height: 1.1;
+  }
+
+  .tl-info p {
+    font-size: 0.64rem;
+    color: #5c6a58;
+    margin-top: 1px;
+  }
+
+  /* MODULO RSVP (SCHERMATA 5) */
+  .rsvp-form {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 8px;
+    text-align: left;
+  }
+
+  .rsvp-form input[type="text"],
+  .rsvp-form input[type="number"],
+  .rsvp-form select,
+  .rsvp-form textarea {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid var(--gold-main);
+    border-radius: 6px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.75rem;
+    background: #fff;
+    color: var(--text-dark);
+  }
+
+  .kids-wrap {
+    background: #fffdf7;
+    border: 1px solid rgba(200, 162, 82, 0.65);
+    border-radius: 6px;
+    padding: 7px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .kids-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.74rem;
+    color: var(--sage-deep);
+    font-weight: 500;
+    cursor: pointer;
+  }
+
+  .kids-label input[type="checkbox"] {
+    width: 15px;
+    height: 15px;
+    accent-color: var(--sage-deep);
+  }
+
+  .urgent-hotel {
+    font-size: 0.63rem;
+    line-height: 1.32;
+    color: var(--sage-deep);
+    background: rgba(200, 162, 82, 0.18);
+    padding: 7px 9px;
+    border-radius: 6px;
+    border-left: 3px solid var(--gold-dark);
+  }
+
+  .btn-submit {
+    background: linear-gradient(135deg, var(--sage-rich), var(--sage-deep));
+    color: var(--gold-bright);
+    border: 1.5px solid var(--gold-main);
+    padding: 10px;
+    border-radius: 22px;
+    font-weight: 600;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    font-size: 0.72rem;
+    cursor: pointer;
+    margin-top: 2px;
+  }
+
+  .btn-submit:disabled {
+    opacity: 0.6;
+  }
+
+  #rsvp-msg {
+    display: none;
+    margin-top: 10px;
+    font-size: 0.78rem;
+    background: rgba(55, 74, 52, 0.12);
+    border: 1px solid var(--gold-main);
+    color: var(--sage-deep);
+    padding: 10px;
+    border-radius: 8px;
+    text-align: center;
+  }
+
+  .scroll-cue {
+    position: absolute;
+    bottom: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.56rem;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    color: var(--gold-dark);
+    font-weight: 600;
+  }
+</style>
+</head>
+<body>
+
+<div class="phone-frame">
+
+  <div class="progress-bar-wrap">
+    <div class="p-seg active"><span id="bar0"></span></div>
+    <div class="p-seg"><span id="bar1"></span></div>
+    <div class="p-seg"><span id="bar2"></span></div>
+    <div class="p-seg"><span id="bar3"></span></div>
+    <div class="p-seg"><span id="bar4"></span></div>
+  </div>
+
+  <!-- SCHERMATA 1: COPERTINA CON CORONA D'ULIVO DORATA E NOMI SENZA CERCHIO BIANCO -->
+  <div id="cover">
+    <div class="top-header">
+      <div class="top-label">Partecipazione di Nozze</div>
+      <!-- Rametto d'ulivo stilizzato dorato in alto -->
+      <svg class="top-olive-svg" viewBox="0 0 160 28" fill="none">
+        <path d="M12 18 Q45 10 74 16" stroke="#c8a252" stroke-width="1.4" stroke-linecap="round"/>
+        <ellipse cx="28" cy="11" rx="6" ry="2.6" transform="rotate(-22 28 11)" fill="#8fa888" stroke="#c8a252" stroke-width="0.9"/>
+        <ellipse cx="44" cy="9" rx="6.5" ry="2.6" transform="rotate(-15 44 9)" fill="#c8a252"/>
+        <ellipse cx="60" cy="11" rx="6" ry="2.5" transform="rotate(-8 60 11)" fill="#8fa888" stroke="#c8a252" stroke-width="0.9"/>
+        <ellipse cx="36" cy="18" rx="6" ry="2.5" transform="rotate(18 36 18)" fill="#c8a252"/>
+        <ellipse cx="53" cy="18" rx="6" ry="2.5" transform="rotate(14 53 18)" fill="#8fa888" stroke="#c8a252" stroke-width="0.9"/>
+        <circle cx="80" cy="15" r="2.8" fill="#f5dc96"/>
+        <path d="M148 18 Q115 10 86 16" stroke="#c8a252" stroke-width="1.4" stroke-linecap="round"/>
+        <ellipse cx="132" cy="11" rx="6" ry="2.6" transform="rotate(22 132 11)" fill="#8fa888" stroke="#c8a252" stroke-width="0.9"/>
+        <ellipse cx="116" cy="9" rx="6.5" ry="2.6" transform="rotate(15 116 9)" fill="#c8a252"/>
+        <ellipse cx="100" cy="11" rx="6" ry="2.5" transform="rotate(8 100 11)" fill="#8fa888" stroke="#c8a252" stroke-width="0.9"/>
+        <ellipse cx="124" cy="18" rx="6" ry="2.5" transform="rotate(-18 124 18)" fill="#c8a252"/>
+        <ellipse cx="107" cy="18" rx="6" ry="2.5" transform="rotate(-14 107 18)" fill="#8fa888" stroke="#c8a252" stroke-width="0.9"/>
+      </svg>
+    </div>
+
+    <div class="arch-card">
+      <div class="loc-sub">MASSAFRA &middot; GRAVINA IN PUGLIA</div>
+      
+      <!-- Corona di foglie d'ulivo stilizzate oro e salvia intorno alle iniziali (senza cerchio bianco) -->
+      <div class="olive-wreath-box">
+        <svg class="wreath-svg" viewBox="0 0 180 140" fill="none">
+          <!-- Ramo sinistro -->
+          <path d="M84 126 C44 114, 24 80, 36 38 C42 20, 56 12, 68 9" stroke="#c8a252" stroke-width="1.5" stroke-linecap="round"/>
+          <!-- Foglie esterne sinistre -->
+          <ellipse cx="58" cy="122" rx="8" ry="3.2" transform="rotate(25 58 122)" fill="#c8a252"/>
+          <ellipse cx="38" cy="105" rx="8.5" ry="3.4" transform="rotate(42 38 105)" fill="#566e50" stroke="#c8a252" stroke-width="0.9"/>
+          <ellipse cx="26" cy="82" rx="8.5" ry="3.4" transform="rotate(68 26 82)" fill="#c8a252"/>
+          <ellipse cx="25" cy="56" rx="8.5" ry="3.4" transform="rotate(95 25 56)" fill="#566e50" stroke="#c8a252" stroke-width="0.9"/>
+          <ellipse cx="34" cy="32" rx="8" ry="3.2" transform="rotate(122 34 32)" fill="#c8a252"/>
+          <ellipse cx="52" cy="16" rx="7.5" ry="3" transform="rotate(148 52 16)" fill="#566e50" stroke="#c8a252" stroke-width="0.9"/>
+          <!-- Foglie interne sinistre -->
+          <ellipse cx="66" cy="110" rx="7" ry="2.8" transform="rotate(-12 66 110)" fill="#566e50"/>
+          <ellipse cx="49" cy="92" rx="7.5" ry="3" transform="rotate(8 49 92)" fill="#c8a252"/>
+          <ellipse cx="41" cy="70" rx="7.5" ry="3" transform="rotate(32 41 70)" fill="#566e50"/>
+          <ellipse cx="43" cy="48" rx="7" ry="2.8" transform="rotate(55 43 48)" fill="#c8a252"/>
+          <circle cx="55" cy="27" r="2.6" fill="#c8a252"/>
+
+          <!-- Ramo destro -->
+          <path d="M96 126 C136 114, 156 80, 144 38 C138 20, 124 12, 112 9" stroke="#c8a252" stroke-width="1.5" stroke-linecap="round"/>
+          <!-- Foglie esterne destre -->
+          <ellipse cx="122" cy="122" rx="8" ry="3.2" transform="rotate(-25 122 122)" fill="#c8a252"/>
+          <ellipse cx="142" cy="105" rx="8.5" ry="3.4" transform="rotate(-42 142 105)" fill="#566e50" stroke="#c8a252" stroke-width="0.9"/>
+          <ellipse cx="154" cy="82" rx="8.5" ry="3.4" transform="rotate(-68 154 82)" fill="#c8a252"/>
+          <ellipse cx="155" cy="56" rx="8.5" ry="3.4" transform="rotate(-95 155 56)" fill="#566e50" stroke="#c8a252" stroke-width="0.9"/>
+          <ellipse cx="146" cy="32" rx="8" ry="3.2" transform="rotate(-122 146 32)" fill="#c8a252"/>
+          <ellipse cx="128" cy="16" rx="7.5" ry="3" transform="rotate(-148 128 16)" fill="#566e50" stroke="#c8a252" stroke-width="0.9"/>
+          <!-- Foglie interne destre -->
+          <ellipse cx="114" cy="110" rx="7" ry="2.8" transform="rotate(12 114 110)" fill="#566e50"/>
+          <ellipse cx="131" cy="92" rx="7.5" ry="3" transform="rotate(-8 131 92)" fill="#c8a252"/>
+          <ellipse cx="139" cy="70" rx="7.5" ry="3" transform="rotate(-32 139 70)" fill="#566e50"/>
+          <ellipse cx="137" cy="48" rx="7" ry="2.8" transform="rotate(-55 137 48)" fill="#c8a252"/>
+          <circle cx="125" cy="27" r="2.6" fill="#c8a252"/>
+
+          <!-- Fiocco oro alla base -->
+          <path d="M84 126 L77 134 M96 126 L103 134 M84 126 Q90 121 96 126" stroke="#c8a252" stroke-width="1.4" stroke-linecap="round"/>
+        </svg>
+        <div class="initials-hero">S<span>&amp;</span>P</div>
+      </div>
+
+      <div class="names-hero">Stefano &amp; Paola</div>
+      <div class="cover-date">11 &middot; 10 &middot; 2027</div>
+      <div class="gold-hairline"></div>
+
+      <p class="quote-text">
+        &ldquo;Come rami d'ulivo intrecciati nella luce d'autunno, uniamo le nostre radici per tutta la vita.&rdquo;
+      </p>
+    </div>
+
+    <div class="wax-seal" onclick="openEnvelope()">
+      <strong>S &amp; P</strong>
+      <span>Tocca il<br>sigillo<br>per aprire</span>
+    </div>
+  </div>
+
+  <!-- CONTENITORE SCHERMATE INTERNE -->
+  <div class="slides-container" id="slidesBox">
+
+    <!-- SCHERMATA 2: L'ANNUNCIO -->
+    <section class="slide">
+      <div class="panna-panel">
+        <div class="seal-small">S&amp;P</div>
+        <p class="body-serif">
+          Siamo lieti di annunciare il nostro Matrimonio<br>
+          e vogliamo condividere questo momento con voi
+        </p>
+
+        <div class="date-box">
+          <div class="date-wing">LUNED&Igrave;</div>
+          <div class="date-core">
+            <div class="num">11</div>
+            <div class="mon">OTTOBRE</div>
+          </div>
+          <div class="date-wing">2027</div>
+        </div>
+
+        <div class="gold-hairline"></div>
+
+        <p class="quote-text" style="margin-top:4px;">
+          &ldquo;Le nostre radici con voi rimangono stabili e profonde, aiutandoci a crescere e fiorire insieme ogni giorno.&rdquo;
+        </p>
+
+        <h2 class="script-heading" style="margin-top:16px; margin-bottom:0; color:var(--gold-dark);">Stefano e Paola</h2>
+        <div class="scroll-cue">Scorri &uarr;</div>
+      </div>
+    </section>
+
+    <!-- SCHERMATA 3: CERIMONIA E RICEVIMENTO -->
+    <section class="slide">
+      <div class="panna-panel">
+        <div class="place-card">
+          <h3 class="script-heading" style="font-size:1.75rem; margin-bottom:2px;">Cerimonia Religiosa</h3>
+          <div class="place-time">ORE 10:30</div>
+          <div class="place-name">Parrocchia del Carmine</div>
+          <p class="place-addr">Via Lungovalle Niccol&ograve; Andria, 74016 Massafra (TA)</p>
+          <a class="btn-map" href="https://www.google.com/maps/search/?api=1&query=Parrocchia+del+Carmine+Via+Lungovalle+Niccolo+Andria+Massafra" target="_blank">&#128205; Apri Google Maps</a>
+        </div>
+
+        <div class="place-card" style="margin-bottom:0;">
+          <h3 class="script-heading" style="font-size:1.75rem; margin-bottom:2px;">Ricevimento</h3>
+          <div class="place-time">DALLE ORE 12:30</div>
+          <div class="place-name">Parco Domingo</div>
+          <p class="place-addr">Via Salvatore Vicino (S.S. 96 km 71+760), 70024 Gravina in Puglia (BA)</p>
+          <a class="btn-map" href="https://www.google.com/maps/search/?api=1&query=Parco+Domingo+Gravina+in+Puglia" target="_blank">&#128205; Apri Google Maps</a>
+        </div>
+        <div class="scroll-cue">Scorri &uarr;</div>
+      </div>
+    </section>
+
+    <!-- SCHERMATA 4: WEDDING DAY TIMELINE CON ICONE DORATE -->
+    <section class="slide">
+      <div class="panna-panel">
+        <div class="loc-sub" style="margin-bottom:2px;">WEDDING DAY</div>
+        <h3 class="script-heading" style="font-size:2rem; margin-bottom:6px;">Timeline</h3>
+
+        <div class="timeline-list">
+          <div class="tl-row">
+            <div class="tl-hour">10:30</div>
+            <div class="tl-icon">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="14" r="5"/><circle cx="15" cy="14" r="5"/><path d="M12 4l1.5 2.5L12 9l-1.5-2.5L12 4z"/></svg>
+            </div>
+            <div class="tl-info">
+              <h4>Cerimonia Religiosa</h4>
+              <p>Parrocchia del Carmine, Massafra</p>
+            </div>
+          </div>
+
+          <div class="tl-row">
+            <div class="tl-hour">12:30</div>
+            <div class="tl-icon">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17h18M5 17a7 7 0 0 1 14 0M12 7v3M10 7h4"/></svg>
+            </div>
+            <div class="tl-info">
+              <h4>Ricevimento</h4>
+              <p>Parco Domingo, Gravina in Puglia</p>
+            </div>
+          </div>
+
+          <div class="tl-row">
+            <div class="tl-hour">19:30</div>
+            <div class="tl-icon">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21v-7M9 14l3 3 3-3M8 9a4 4 0 1 1 8 0c0 2-2 3-4 3s-4-1-4-3z"/></svg>
+            </div>
+            <div class="tl-info">
+              <h4>Lancio del Bouquet</h4>
+            </div>
+          </div>
+
+          <div class="tl-row">
+            <div class="tl-hour">20:00</div>
+            <div class="tl-icon">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="14" width="16" height="6" rx="1"/><rect x="7" y="9" width="10" height="5" rx="1"/><path d="M12 5v4"/></svg>
+            </div>
+            <div class="tl-info">
+              <h4>Taglio della Torta</h4>
+            </div>
+          </div>
+
+          <div class="tl-row">
+            <div class="tl-hour">21:00</div>
+            <div class="tl-icon">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="9" width="16" height="11" rx="1"/><path d="M12 9v11M4 13h16M12 9c-2 0-4-1.5-4-3s2-2 4 3zm0 0c2 0 4-1.5 4-3s-2-2-4 3z"/></svg>
+            </div>
+            <div class="tl-info">
+              <h4>Consegna Bomboniere</h4>
+            </div>
+          </div>
+
+          <div class="tl-row" style="margin-bottom:0;">
+            <div class="tl-hour">21:30</div>
+            <div class="tl-icon">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            </div>
+            <div class="tl-info">
+              <h4>Buonanotte</h4>
+            </div>
+          </div>
+        </div>
+        <div class="scroll-cue">Scorri &uarr;</div>
+      </div>
+    </section>
+
+    <!-- SCHERMATA 5: MODULO RSVP -->
+    <section class="slide">
+      <div class="panna-panel" style="padding: 16px 14px;">
+        <div class="loc-sub" style="margin-bottom:0;">RSVP</div>
+        <h3 class="script-heading" style="font-size:1.85rem; margin-bottom:2px;">Parteciperai?</h3>
+
+        <form class="rsvp-form" id="rsvpForm" onsubmit="submitRsvp(event)">
+          <input type="text" id="guestName" placeholder="Nome e Cognome" required>
+
+          <select id="guestStatus" required>
+            <option value="Ci sarò con gioia">Ci sar&ograve; con gioia!</option>
+            <option value="Non potrò esserci">Purtroppo non potr&ograve; esserci</option>
+          </select>
+
+          <input type="number" id="guestAdults" placeholder="Numero partecipanti (adulti)" min="1" max="15" value="2" required>
+
+          <div class="kids-wrap">
+            <label class="kids-label">
+              <input type="checkbox" id="hasKids" onchange="toggleKids()">
+              <span>Presenza di bambini</span>
+            </label>
+            <input type="number" id="kidsCount" placeholder="Quanti bambini?" min="1" max="10" value="1" style="display:none;">
+          </div>
+
+          <select id="hotelChoice" required>
+            <option value="Nessun pernottamento">Hotel: Nessun pernottamento</option>
+            <option value="Sì, 1 notte">Hotel: S&igrave;, 1 notte</option>
+            <option value="Sì, 2 notti">Hotel: S&igrave;, 2 notti</option>
+          </select>
+
+          <div class="urgent-hotel">
+            <strong>Nota organizzativa:</strong> Vi chiediamo gentilmente di comunicarci subito l'eventuale necessit&agrave; di usufruire dell'hotel e il numero di notti (1 o 2).
+          </div>
+
+          <textarea id="guestNotes" rows="2" placeholder="Allergie, intolleranze o note..."></textarea>
+
+          <button type="submit" class="btn-submit" id="btnSend">Invia Conferma</button>
+        </form>
+        <div id="rsvp-msg"></div>
+      </div>
+    </section>
+
+    <!-- SCHERMATA 6: CHIUSURA -->
+    <section class="slide">
+      <div class="panna-panel">
+        <div class="seal-small">S&amp;P</div>
+        <p class="body-serif" style="margin-bottom:14px;">
+          Non vediamo l'ora di condividere con voi questo giorno speciale.<br><br>
+          Grazie per essere parte della nostra storia...
+        </p>
+        <div class="gold-hairline"></div>
+        <h3 class="script-heading" style="font-size:2.2rem;">Vi aspettiamo!</h3>
+        <div class="names-hero" style="font-size:1.85rem; color:var(--gold-dark); margin-top:2px;">Stefano e Paola</div>
+        <div class="cover-date" style="margin-top:10px; margin-bottom:0;">LUNED&Igrave; 11 &middot; 10 &middot; 2027</div>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<script>
+  const GOOGLE_SHEET_URL = "https://script.google.com/macros/s/AKfycbydbQXKqxxF9V8bODj4tQqBDueB3Vb6tSiOysRddL5cHZpwpf46MRoJI6e9ckTCYjKudg/exec";
+
+  function openEnvelope() {
+    document.getElementById('cover').classList.add('opened');
+  }
+
+  function toggleKids() {
+    const checked = document.getElementById('hasKids').checked;
+    document.getElementById('kidsCount').style.display = checked ? 'block' : 'none';
+  }
+
+  async function submitRsvp(e) {
+    e.preventDefault();
+    const btn = document.getElementById('btnSend');
+    const msg = document.getElementById('rsvp-msg');
+    btn.disabled = true;
+    btn.textContent = "Invio in corso...";
+
+    const hasKids = document.getElementById('hasKids').checked;
+    const kidsVal = document.getElementById('kidsCount').value || '1';
+
+    const data = {
+      nome: document.getElementById('guestName').value,
+      risposta: document.getElementById('guestStatus').value,
+      partecipanti: document.getElementById('guestAdults').value,
+      bambini: hasKids ? `Sì (${kidsVal})` : 'No',
+      hotel: document.getElementById('hotelChoice').value,
+      note: document.getElementById('guestNotes').value || 'Nessuna'
+    };
+
+    try {
+      await fetch(GOOGLE_SHEET_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(data)
+      });
+
+      document.getElementById('rsvpForm').style.display = 'none';
+      msg.style.display = 'block';
+      msg.innerHTML = `Grazie <strong>${data.nome}</strong>!<br>La tua risposta (<em>${data.risposta}</em>) &egrave; stata registrata.`;
+    } catch (err) {
+      btn.disabled = false;
+      btn.textContent = "Invia Conferma";
+      alert("Errore di rete, riprova.");
+    }
+  }
+
+  const box = document.getElementById('slidesBox');
+  const segs = document.querySelectorAll('.p-seg');
+
+  box.addEventListener('scroll', () => {
+    const idx = Math.round(box.scrollTop / box.clientHeight);
+    segs.forEach((s, i) => {
+      s.classList.toggle('active', i === idx);
+      s.classList.toggle('done', i < idx);
+    });
+  });
+</script>
+
+</body>
+</html>
